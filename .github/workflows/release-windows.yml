@@ -1,0 +1,74 @@
+name: Build & Publish NEXORA Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Fabric 1.21.4 Client (.jar)
+        run: gradle :nexora-client:build
+
+      - name: Embed compiled NEXORA Client inside Launcher resources
+        shell: pwsh
+        run: |
+          $modDir = "nexora-launcher\src\main\resources\com\nexora\launcher\mods"
+          New-Item -ItemType Directory -Force -Path $modDir | Out-Null
+          $clientJar = Get-ChildItem "nexora-client\build\libs\nexora-client-*.jar" |
+            Where-Object { $_.Name -notmatch "-sources|-dev" } |
+            Select-Object -First 1
+          Copy-Item $clientJar.FullName "$modDir\nexora-client.jar" -Force
+
+      - name: Build unified Launcher distribution
+        run: gradle :nexora-launcher:installDist
+
+      - name: Package single Windows installer (.exe) with jpackage
+        shell: pwsh
+        run: |
+          $installDir = "nexora-launcher\build\install\nexora-launcher"
+          New-Item -ItemType Directory -Force -Path "dist" | Out-Null
+          jpackage `
+            --type exe `
+            --name "NEXORA Launcher" `
+            --app-version "1.0.0" `
+            --vendor "NEXORA" `
+            --input "$installDir\lib" `
+            --main-jar "nexora-launcher-1.0.0-alpha.jar" `
+            --main-class "com.nexora.launcher.NexoraLauncherApp" `
+            --dest "dist" `
+            --win-shortcut `
+            --win-menu `
+            --win-dir-chooser
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXORA-Launcher-Windows
+          path: dist/*.exe
+
+      - name: Publish to GitHub Releases (on version tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          generate_release_notes: true

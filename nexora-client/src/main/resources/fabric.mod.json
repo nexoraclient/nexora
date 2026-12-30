@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "nexora_client",
+  "version": "${version}",
+  "name": "NEXORA Client",
+  "description": "Futuristic Fabric 1.21.4 client connected to NEXORA Launcher.",
+  "authors": ["NEXORA Team"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.nexora.client.NexoraClientMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

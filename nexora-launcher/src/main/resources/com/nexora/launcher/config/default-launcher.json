@@ -1,0 +1,12 @@
+{
+  "selectedVersion": "1.21.4 (Fabric 0.16.10)",
+  "allocatedRamMb": 4096,
+  "resolutionWidth": 1920,
+  "resolutionHeight": 1080,
+  "fullscreen": false,
+  "closeOnLaunch": false,
+  "hardwareAcceleration": true,
+  "animationsEnabled": true,
+  "accentTheme": "Void Purple",
+  "jvmArgs": "-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20"
+}

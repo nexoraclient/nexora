@@ -1,0 +1,32 @@
+[
+  {
+    "id": "pvp-arena",
+    "name": "PvP Arena",
+    "minecraftVersion": "1.21.4",
+    "loaderVersion": "Fabric 0.16.10",
+    "allocatedRamMb": 4096,
+    "modCount": 14,
+    "description": "High-FPS competitive preset tuned for low latency and crisp visibility.",
+    "active": true
+  },
+  {
+    "id": "survival-plus",
+    "name": "Survival Plus",
+    "minecraftVersion": "1.21.4",
+    "loaderVersion": "Fabric 0.16.10",
+    "allocatedRamMb": 6144,
+    "modCount": 28,
+    "description": "Enhanced visuals, quality-of-life HUD widgets, and balanced shaders.",
+    "active": false
+  },
+  {
+    "id": "minimal-fps",
+    "name": "Minimal FPS",
+    "minecraftVersion": "1.21.1",
+    "loaderVersion": "Fabric 0.16.9",
+    "allocatedRamMb": 3072,
+    "modCount": 8,
+    "description": "Ultra-lightweight performance profile for older laptops and maximum frames.",
+    "active": false
+  }
+]
